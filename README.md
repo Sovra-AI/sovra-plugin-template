@@ -51,6 +51,10 @@ and your copy is yours: keep the [MIT License](LICENSE) or choose another one.
 3. Choose **Add from GitHub**. The plugin is added switched **off**.
 4. Choose **What's included** to see its skills, then **Turn on**.
 
+<p align="center">
+  <img src=".github/readme/plugin-card.png" alt="This template added to Sovra and turned on, with Turn off, What's included, Check for update and Remove buttons" width="860">
+</p>
+
 Now ask Sovra something like *“Help me thank my neighbour for watering my plants”* and it
 uses the thank-you skill. Your skill also appears on the **Skills** page under
 **From plugins**.
