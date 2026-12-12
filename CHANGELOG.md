@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Keep the active panel, focused field, draft and selection through phone folding
+  and rotation; demonstrate the same continuity in the template and its browser regression.
+
 ## [1.1.0] - 2026-12-12
 
 - Add a chart-first workspace with saved price marks and reviewed sample-money practice orders, plus guidance for pinned provider dependencies.

@@ -99,6 +99,11 @@ views. A stale view cannot overwrite a newer save. Keep a person's draft on scre
 when saving fails, show a clear error and let them reopen their last saved copy.
 The computer must be running and phone access enabled for phone saves and tools.
 
+Keep the same fields and draft when the window changes size or a phone folds.
+The example preserves the active chart, notes or practice panel and keeps the
+editing field visible with its text selection intact. Do not reload the page or
+replace focused inputs just to adapt the layout.
+
 After editing an asset, update its exact SHA-256 in `sovra-workspace.json`, for
 example with `shasum -a 256 workspace/*`. Keep every asset local and declared.
 Sovra verifies the files before installation and again before displaying them.
@@ -129,6 +134,10 @@ service you trust and that really exists.
 Every push runs the **Check plugin** workflow (the **Actions** tab). It runs
 Sovra's own "Add from GitHub" rules on your repository and fails if anything
 would be left out, so a green check means Sovra adds every skill.
+It also runs the template's actual UI in a browser to check drafts, focus and
+panel continuity through phone-sized fold and rotation changes in both themes.
+Run that regression with `python3 tests/test_continuity.py` after installing
+Playwright 1.58.0 and Chrome.
 
 To run the same check on your computer, with [Rust](https://rustup.rs) installed:
 
