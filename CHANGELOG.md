@@ -1,0 +1,9 @@
+# Changelog
+
+## [Unreleased]
+
+- Include a working interactive market workspace with candlesticks, indicators, a watchlist
+  and saved notes. Prices are clearly fictional sample data.
+- Installing from Plugins registers an Open workspace skill in the harness and paired
+  native iOS and Android apps, sharing the computer’s approved tools and saved work.
+- Document the local asset manifest, revision-checked saves and update review flow.
