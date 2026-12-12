@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Keep chart selectors comfortably sized in WebKit and hide empty error space.
+
 - Include a working interactive market workspace with candlesticks, indicators, a watchlist
   and saved notes. Prices are clearly fictional sample data.
 - Installing from Plugins registers an Open workspace skill in the harness and paired
