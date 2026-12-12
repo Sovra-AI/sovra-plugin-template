@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-12
+
 - Keep the active panel, focused field, draft and selection through phone folding
   and rotation; demonstrate the same continuity in the template and its browser regression.
 
