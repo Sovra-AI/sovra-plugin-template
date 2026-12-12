@@ -2,10 +2,10 @@
 
 Start your own [Sovra](https://github.com/Sovra-AI/SovraHarness) plugin. A plugin
 includes a ready-to-use market workspace and a written thank-you skill. Install it
-once from **Plugins**, review its permissions, then choose **Watch sample prices**
+once from **Plugins**, review its permissions, then choose **Trading workspace**
 on **Skills**. It opens a sandbox with candlesticks, a watchlist and notes. The same
 skill appears on paired iOS and Android phones; there is no second installation.
-The prices are fictional sample data and the example cannot place orders.
+The prices are fictional sample data. Practice orders use sample money and never reach a broker.
 
 This template is open source under the [MIT License](LICENSE). Your copy is yours:
 keep that license or choose another one.
@@ -139,3 +139,18 @@ cargo run -p sovra-skills --example check_repository -- /path/to/your/repository
 ```
 
 More detail: [Sovra's plugin guide](https://github.com/Sovra-AI/SovraHarness/blob/main/docs/plugins.md).
+
+## Depend on another plugin
+
+Use `sovra-dependencies.json` to declare your own version and pin each provider to
+an exact reviewed version and commit. See the working
+[trading plugin manifest](https://github.com/Sovra-AI/sovra-trading-plugin/blob/main/sovra-dependencies.json)
+for the `name`, `repository`, `version`, `commit`, `network` and `tools` fields.
+Call a declared provider using `sovra.callTool("name.tool", arguments)`.
+
+Sovra downloads and verifies the complete dependency set before saving it, then
+shows one combined permissions review. Cycles, missing packages and incompatible
+installed versions stop installation without changing the library. Shared
+dependencies are kept when a parent is removed and cannot be silently upgraded.
+Keep network access in a bounded provider tool; never fetch directly from the UI.
+The template itself needs no dependencies and works offline.

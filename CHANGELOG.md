@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Add a chart-first workspace with saved price marks and reviewed sample-money practice orders, plus guidance for pinned provider dependencies.
+
+
 - Keep chart selectors comfortably sized in WebKit and hide empty error space.
 
 - Include a working interactive market workspace with candlesticks, indicators, a watchlist
