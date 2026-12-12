@@ -1,11 +1,35 @@
-# Sovra plugin template
+<div align="center">
 
-Start your own [Sovra](https://github.com/Sovra-AI/SovraHarness) plugin. A plugin
-includes a ready-to-use market workspace and a written thank-you skill. Install it
-once from **Plugins**, review its permissions, then choose **Trading workspace**
-on **Skills**. It opens a sandbox with candlesticks, a watchlist and notes. The same
-skill appears on paired iOS and Android phones; there is no second installation.
-The prices are fictional sample data. Practice orders use sample money and never reach a broker.
+<a href="https://github.com/Sovra-AI/SovraHarness"><img src="https://raw.githubusercontent.com/Sovra-AI/SovraHarness/main/crates/sovra-ui/assets/branding/sovra-logo.svg" alt="Sovra logo" width="72"></a>
+
+<h1>Sovra plugin template</h1>
+
+<p><strong>Give Sovra a new skill, then add a ready-to-use workspace with a safe market example.</strong></p>
+
+<p>
+  <a href="https://github.com/Sovra-AI/sovra-plugin-template/generate"><img alt="Use this template" src="https://img.shields.io/badge/Use%20this%20template-2ea44f?logo=github&logoColor=white"></a>
+  <a href="https://github.com/Sovra-AI/sovra-plugin-template/actions/workflows/check.yml"><img alt="Check plugin" src="https://github.com/Sovra-AI/sovra-plugin-template/actions/workflows/check.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
+</p>
+
+<p>
+  <a href="#1-make-your-copy">Make your copy</a> ·
+  <a href="#2-add-it-to-sovra">Add it to Sovra</a> ·
+  <a href="#3-write-your-own-skills">Write a skill</a> ·
+  <a href="#build-your-own-interactive-skill">Build a workspace</a> ·
+  <a href="#check-before-you-share">Check it</a>
+</p>
+
+<img src=".github/readme/add-from-github.png" alt="Sovra's Plugins page with this repository's address pasted into Add from GitHub" width="860">
+
+</div>
+
+Start your own [Sovra](https://github.com/Sovra-AI/SovraHarness) plugin. This template
+includes a written thank-you skill and a market workspace with candlesticks, a watchlist
+and notes. Install it once from **Plugins**, review its permissions, then choose **Trading
+workspace** on **Skills**. The same workspace and saved data are available on paired iOS
+and Android phones. Prices are fictional; practice orders use sample money and never reach
+a broker.
 
 This template is open source under the [MIT License](LICENSE). Your copy is yours:
 keep that license or choose another one.
@@ -23,6 +47,10 @@ keep that license or choose another one.
    `https://github.com/your-name/my-writing-helpers`, into **Add from GitHub**.
 3. Choose **Add from GitHub**. The plugin is added switched **off**.
 4. Choose **What's included** to see its skills, then **Turn on**.
+
+<p align="center">
+  <img src=".github/readme/plugin-card.png" alt="This template added to Sovra and turned on, with Turn off, What's included, Check for update and Remove buttons" width="860">
+</p>
 
 Now ask Sovra something like *"Help me thank my neighbour for watering my plants"*
 and it uses the thank-you skill. Both skills appear on **Skills** under **From plugins**. Choose **Open workspace**
