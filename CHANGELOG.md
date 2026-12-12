@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-12
+
 - Add a chart-first workspace with saved price marks and reviewed sample-money practice orders, plus guidance for pinned provider dependencies.
 
 
