@@ -1,6 +1,6 @@
 # Checks that Sovra's "Add from GitHub" adds this repository with nothing left out.
 # It runs Sovra's own import rules (the `check_repository` tool in SovraHarness) on
-# this checkout. Nothing from this repository is run.
+# this checkout. The browser regression separately runs the declared workspace UI.
 name: Check plugin
 
 on:
@@ -20,6 +20,15 @@ jobs:
         uses: actions/checkout@v7
         with:
           path: plugin
+
+      - name: Install browser test tools
+        run: |
+          pip install playwright==1.58.0
+          python3 -m playwright install --with-deps chrome
+
+      - name: Check phone workspace continuity
+        working-directory: plugin
+        run: python3 tests/test_continuity.py
 
       - name: Get Sovra's plugin checker
         uses: actions/checkout@v7
