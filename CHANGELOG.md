@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-13
+
 - Add a responsive workspace authoring skill, editor entry points and sourced guidance
   for desktop panes, phones, tablets, folding displays, keyboard space and accessibility.
 - Keep large-text controls within narrow screens, with readable input text and flexible labels.
