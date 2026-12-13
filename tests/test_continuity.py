@@ -16,10 +16,13 @@ args = parser.parse_args()
 
 async def journey(browser, dark):
     value, revision = {}, 0
+    fail_save = False
 
     async def host(source, method, args):
         nonlocal value, revision
         if method == 'save':
+            if fail_save:
+                raise RuntimeError('Test computer is unavailable. Keep your draft and try Save now again.')
             assert args[1] == revision, 'stale saves must not overwrite work'
             assert len(json.dumps(args[0]).encode()) < 65536
             value = copy.deepcopy(args[0])
@@ -104,6 +107,22 @@ async def journey(browser, dark):
                 await page.get_by_role('button', name='Save now', exact=True).click()
                 await expect(page.locator('#status')).to_have_text('Saved on this computer.')
                 assert value['notes'].startswith('A long draft ')
+        # A narrow desktop pane must choose the compact layout even in a wide window.
+        await page.evaluate('document.querySelector("main").style.width = "360px"')
+        tab = page.get_by_role('button', name='Watchlist & notes', exact=True)
+        await expect(tab).to_be_visible()
+        await tab.click()
+        fail_save = True
+        await notes.fill('Keep this unsaved draft after a connection failure')
+        await page.get_by_role('button', name='Save now', exact=True).click()
+        await expect(page.locator('#error')).to_contain_text('Test computer is unavailable')
+        await expect(notes).to_have_value('Keep this unsaved draft after a connection failure')
+        assert value['notes'].startswith('A long draft '), 'failed saves must not replace the saved copy'
+        fail_save = False
+        await page.get_by_role('button', name='Save now', exact=True).click()
+        await expect(page.locator('#status')).to_have_text('Saved on this computer.')
+        await page.reload()
+        await expect(notes).to_have_value('Keep this unsaved draft after a connection failure')
         assert not errors, errors
     finally:
         await context.close()

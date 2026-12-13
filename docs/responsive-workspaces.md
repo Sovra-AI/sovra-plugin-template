@@ -63,7 +63,8 @@ Long translated labels, empty results and error messages must fit too.
 
 The included browser test runs the real assets against a bounded in-memory host. It
 checks draft/selection/panel continuity, save outcomes, full-width geometry and reflow
-at 320, 360, 466, 669, 951, 1024 and 2560 CSS px, normal and doubled text, both themes.
+at 320, 360, 466, 669, 951, 1024 and 2560 CSS px, normal and doubled text, both themes. It also checks a narrow pane within a wide
+window, a failed save with the draft retained, explicit retry and the reopened saved copy.
 320 CSS px covers the reflow width of a 1280 px window at 400% zoom; this is not a claim
 of a complete accessibility audit. Add your new controls and outcomes to the test.
 
