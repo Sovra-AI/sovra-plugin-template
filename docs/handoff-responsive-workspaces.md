@@ -78,8 +78,12 @@ prove real software-keyboard or physical fold behavior.
 - The merged-source [run 49075490831](https://github.com/Sovra-AI/SovraiOSNative/actions/runs/49075490831)
   passed Duo MCP but was later cancelled when main advanced. Its full gate is **not** a
   completed result. The replacement [run 49078757320](https://github.com/Sovra-AI/SovraiOSNative/actions/runs/49078757320)
-  was queued at handoff; inspect its current status before acting. Do not restart it
-  solely because an observation times out. Green Dependabot runs are not app-test evidence.
+  **passed** at `8cbbda8f7b653df23c197c0cd3c8b6305141d572`, including both the Duo
+  Development MCP journey and every supported screen-size gate. Changes since the
+  feature merge were documentation and CI action updates. Green Dependabot runs are
+  not app-test evidence.
+- The template handoff commit `3d00d988f6fd63e0f58db831d6d747a6007fbe63` also passed
+  [Check plugin run 49084515582](https://github.com/Sovra-AI/sovra-plugin-template/actions/runs/49084515582).
 - GitHub artifact names can repeat across attempts. For implementation attempt 2,
   successful Duo artifact ID is `16656339088`; full-device artifact is `16660255584`.
   The tiny attempt-1 Duo artifact `16657310317` contains a capture error. Merged-source
@@ -88,9 +92,10 @@ prove real software-keyboard or physical fold behavior.
 
 ## Remaining work
 
-1. Inspect the current main CI run and its actual app-test stages. The exact feature
-   head already passed its full gate; do not mistake cancelled or unrelated runs for
-   completed merged-main verification.
+1. If main has advanced beyond the verified commits above, inspect the changes and
+   corresponding app-test results before choosing a build. Both the exact feature
+   head and the subsequent main app-test gate passed; do not mistake cancelled or
+   unrelated runs for verification of a newer build.
 2. Coordinate one owner for the connected physical Duo. Its installed app was replaced
    by an older build during another session. At handoff, **0.2.3 / 202612132** was restored
    from the signed, verified build without resetting app data. Recheck the installed
