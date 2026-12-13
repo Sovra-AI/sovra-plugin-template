@@ -1,4 +1,6 @@
-:root { font-family: system-ui, sans-serif; color: var(--sovra-foreground, CanvasText); background: var(--sovra-background, Canvas); }
+:root { color-scheme: light dark; --workspace-muted: #595959; --workspace-accent: #6041bc; --workspace-accent-text: #fff; --workspace-positive: #216e3a; --workspace-negative: #b42336; font-family: system-ui, sans-serif; color: var(--sovra-foreground, CanvasText); background: var(--sovra-background, Canvas); }
+/* The native host supplies its theme; these roles keep standalone editor previews readable. */
+@media (prefers-color-scheme: dark) { :root { --workspace-muted: #c2c2c2; --workspace-accent: #ddc8ff; --workspace-accent-text: #20152d; --workspace-positive: #75d69c; --workspace-negative: #ff9292; } }
 * { box-sizing: border-box; }
 body { margin: 0; padding: 1rem; }
 main { max-width: 84rem; margin: auto; }
@@ -11,17 +13,19 @@ button { cursor: pointer; }
 select { appearance: none; padding-inline-end: 2rem; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 1rem) 50%, calc(100% - .75rem) 50%; background-size: .25rem .25rem; background-repeat: no-repeat; }
 button:hover { background: var(--sovra-muted, ButtonFace); }
 button:disabled { cursor: wait; opacity: .6; }
-:focus-visible { outline: .1875rem solid var(--sovra-primary, Highlight); outline-offset: .1875rem; }
-button.primary { background: var(--sovra-primary, Highlight); color: var(--sovra-primary-foreground, HighlightText); }
+:focus-visible { outline: .1875rem solid var(--sovra-primary, var(--workspace-accent)); outline-offset: .1875rem; }
+button.primary { background: var(--sovra-primary, var(--workspace-accent)); color: var(--sovra-primary-foreground, var(--workspace-accent-text)); }
 .row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
 .row > * { min-width: 0; }
-.muted { color: var(--sovra-muted-foreground, GrayText); }
+.muted { color: var(--sovra-muted-foreground, var(--workspace-muted)); }
 .badge { display: inline-block; border: .0625rem solid var(--sovra-border, GrayText); padding: .25rem .5rem; border-radius: .5rem; }
 .panel { border: .0625rem solid var(--sovra-border, GrayText); border-radius: .75rem; padding: 1rem; min-width: 0; }
 .layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(14rem, 1fr); gap: 1rem; margin-block: 1rem; }
 .chart { width: 100%; height: 22rem; display: block; overflow: visible; }
 .price { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
-label { display: grid; gap: .375rem; }
+label { display: grid; gap: .375rem; min-inline-size: 0; }
+button { overflow-wrap: anywhere; }
+input, select, textarea { min-inline-size: 0; max-inline-size: 100%; }
 textarea { width: 100%; min-height: 7rem; resize: vertical; }
 ul { padding: 0; list-style: none; }
 li { margin-block: .5rem; }
@@ -46,8 +50,8 @@ button, select, summary { min-height: 2.75rem; }
 .chart-tools input { width: 1.125rem; height: 1.125rem; vertical-align: middle; }
 .quote-detail { font-size: .8125rem; font-variant-numeric: tabular-nums; min-height: 3rem; }
 .chart-grid { stroke: var(--sovra-border, GrayText); stroke-opacity: .3; }
-.chart-label { fill: var(--sovra-muted-foreground, GrayText); font: 11px system-ui, sans-serif; }
-.chart-crosshair { stroke: var(--sovra-muted-foreground, GrayText); stroke-dasharray: 4 4; opacity: .65; }
+.chart-label { fill: var(--sovra-muted-foreground, var(--workspace-muted)); font: 11px system-ui, sans-serif; }
+.chart-crosshair { stroke: var(--sovra-muted-foreground, var(--workspace-muted)); stroke-dasharray: 4 4; opacity: .65; }
 .chart-hint { font-size: .8125rem; }
 .table-scroll { width: 100%; overflow-x: auto; }
 .market-workspace aside h2 { margin-top: 0; }
@@ -56,6 +60,8 @@ button, select, summary { min-height: 2.75rem; }
    Layout reference: TradingView's Supercharts guide, documented in plugin-workspaces.md. */
 .market-body { padding: 0; }
 .market-workspace { max-width: none; container-type: inline-size; }
+.market-workspace input:not([type=checkbox]), .market-workspace select, .market-workspace textarea { font-size: 1rem; min-block-size: 2.75rem; }
+.market-header > *, .market-toolbar > *, .practice-heading > * { min-inline-size: 0; overflow-wrap: anywhere; }
 .market-workspace [hidden] { display: none !important; }
 .market-workspace h1 { font-size: 1rem; }
 .market-workspace h2 { font-size: 1rem; margin: 0; }
@@ -81,17 +87,17 @@ button, select, summary { min-height: 2.75rem; }
 .market-workspace .quote-detail { font-size: .6875rem; min-height: 2rem; margin: .375rem .5rem; }
 .market-workspace .chart { width: 100%; height: auto; min-height: 16rem; max-height: none; aspect-ratio: 800 / 380; }
 .market-workspace .chart-hint, .chart-footer { font-size: .6875rem; margin: .375rem .5rem; }
-.chart-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; border-bottom: .0625rem solid var(--sovra-border, GrayText); padding-bottom: .5rem; color: var(--sovra-muted-foreground, GrayText); }
+.chart-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; border-bottom: .0625rem solid var(--sovra-border, GrayText); padding-bottom: .5rem; color: var(--sovra-muted-foreground, var(--workspace-muted)); }
 .market-chart details { font-size: .8125rem; margin: 0 .5rem; }
 .market-watchlist { grid-area: watchlist; min-width: 0; padding: .75rem; border-inline-start: .0625rem solid var(--sovra-border, GrayText); font-size: .8125rem; }
-.watchlist-heading { display: flex; justify-content: space-between; gap: .5rem; font-size: .6875rem; margin-top: 1rem; color: var(--sovra-muted-foreground, GrayText); }
+.watchlist-heading { display: flex; justify-content: space-between; gap: .5rem; font-size: .6875rem; margin-top: 1rem; color: var(--sovra-muted-foreground, var(--workspace-muted)); }
 .market-watchlist li { border-bottom: .0625rem solid var(--sovra-border, GrayText); margin: 0; }
 .market-watchlist .watch-row { display: grid; grid-template-columns: minmax(0,1fr) auto 2.75rem; align-items: center; gap: .375rem; }
 .market-watchlist .watch-open { text-align: left; border: 0; padding-inline: .25rem; overflow-wrap: anywhere; }
 .market-watchlist .watch-remove { border: 0; padding-inline: .25rem; }
 .watch-quote { display: grid; text-align: right; font-size: .75rem; font-variant-numeric: tabular-nums; }
-.positive { color: var(--sovra-positive, SeaGreen); }
-.negative { color: var(--sovra-negative, FireBrick); }
+.positive { color: var(--sovra-positive, var(--workspace-positive)); }
+.negative { color: var(--sovra-negative, var(--workspace-negative)); }
 .market-notes { border-top: .0625rem solid var(--sovra-border, GrayText); padding-top: 1rem; margin-top: 1rem; }
 .market-notes textarea { min-height: 8rem; }
 .market-notes p, .market-watchlist details { font-size: .75rem; }
@@ -104,17 +110,17 @@ button, select, summary { min-height: 2.75rem; }
 .order-entry input, .order-entry select { width: 100%; }
 .order-entry p { flex: 1 1 10rem; margin: 0; align-self: center; }
 .order-entry button { flex: 0 1 auto; }
-.order-review { margin-top: .75rem; padding: .75rem; border: .0625rem solid var(--sovra-primary, Highlight); border-radius: .5rem; }
+.order-review { margin-top: .75rem; padding: .75rem; border: .0625rem solid var(--sovra-primary, var(--workspace-accent)); border-radius: .5rem; }
 .order-review h3 { margin: 0; font-size: .875rem; }
 .practice-panel caption { text-align: left; font-weight: 600; padding-block: .5rem; }
 .practice-panel #order-status { font-size: .75rem; }
 .market-tabs { display: none; }
-.price-mark { stroke: var(--sovra-primary, Highlight); stroke-dasharray: 5 4; }
+.price-mark { stroke: var(--sovra-primary, var(--workspace-accent)); stroke-dasharray: 5 4; }
 @container (max-width: 54rem) {
   .market-grid { grid-template-columns: 2.75rem minmax(0,1fr); grid-template-areas: 'tools chart' 'watchlist watchlist' 'practice practice'; }
   .market-tabs { display: flex; flex-wrap: wrap; border-bottom: .0625rem solid var(--sovra-border, GrayText); padding: .25rem; gap: .25rem; }
   .market-tabs button { flex: 1; min-width: 4rem; font-size: .8125rem; border-color: transparent; padding-inline: .375rem; }
-  .market-tabs button[aria-pressed=true] { color: var(--sovra-primary, Highlight); background: var(--sovra-muted, ButtonFace); border-bottom-color: var(--sovra-primary, Highlight); }
+  .market-tabs button[aria-pressed=true] { color: var(--sovra-primary, var(--workspace-accent)); background: var(--sovra-muted, ButtonFace); border-bottom-color: var(--sovra-primary, var(--workspace-accent)); }
   .market-workspace[data-panel=chart] .market-watchlist, .market-workspace[data-panel=chart] .practice-panel,
   .market-workspace[data-panel=watchlist] .market-chart, .market-workspace[data-panel=watchlist] .drawing-tools, .market-workspace[data-panel=watchlist] .practice-panel,
   .market-workspace[data-panel=practice] .market-chart, .market-workspace[data-panel=practice] .drawing-tools, .market-workspace[data-panel=practice] .market-watchlist { display: none; }

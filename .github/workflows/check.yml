@@ -11,6 +11,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-24.04
@@ -24,11 +28,22 @@ jobs:
       - name: Install browser test tools
         run: |
           pip install playwright==1.58.0
-          python3 -m playwright install --with-deps chrome
+          python3 -m playwright install --with-deps chrome webkit
 
       - name: Check phone workspace continuity
         working-directory: plugin
-        run: python3 tests/test_continuity.py
+        run: |
+          python3 tools/update-workspace.py --check
+          python3 tests/test_continuity.py --screenshots /tmp/responsive-gallery
+          python3 tests/test_continuity.py --browser webkit --screenshots /tmp/responsive-gallery
+
+      - name: Save responsive layout gallery
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: responsive-gallery
+          path: /tmp/responsive-gallery
+          retention-days: 7
 
       - name: Get Sovra's plugin checker
         uses: actions/checkout@v7

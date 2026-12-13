@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-13
+
+- Keep standalone editor previews readable in both themes using fallback text and action colours. Native hosts still supply the Sovra theme.
+
+- Add a responsive workspace authoring skill, editor entry points and sourced guidance
+  for desktop panes, phones, tablets, folding displays, keyboard space and accessibility.
+- Keep large-text controls within narrow screens, with readable input text and flexible labels.
+- Check full-width layout, reflow, both themes and saved drafts across 320–2560 CSS px
+  in Chrome and WebKit, including narrow desktop panes and failed-save recovery; publish a layout gallery and provide an asset-hash update tool.
+
 ## [1.1.1] - 2026-12-12
 
 - Keep the active panel, focused field, draft and selection through phone folding
