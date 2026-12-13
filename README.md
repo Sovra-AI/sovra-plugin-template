@@ -114,6 +114,14 @@ Sovra leaves out anything it can't use and tells you what it left out:
 
 ## Build your own interactive skill
 
+Open your copy in any code editor and describe the workspace you want. Coding assistants
+that read `AGENTS.md` or `CLAUDE.md` are directed to the included
+[responsive workspace skill](.agents/skills/responsive-workspace/SKILL.md). In another
+editor, give your assistant that file explicitly. No editor plugin is required.
+The [responsive guide](docs/responsive-workspaces.md) explains the shared layout,
+keyboard, accessibility and fold-continuity rules, with primary sources.
+
+
 Edit `workspace/index.html`, `workspace/app.js` and `workspace/styles.css`. Keep the
 manifest's `title` and `description` readable: Sovra uses them for the skill card.
 A verified workspace automatically registers a stable `/plugin-…-workspace`
@@ -133,7 +141,7 @@ editing field visible with its text selection intact. Do not reload the page or
 replace focused inputs just to adapt the layout.
 
 After editing an asset, update its exact SHA-256 in `sovra-workspace.json`, for
-example with `shasum -a 256 workspace/*`. Keep every asset local and declared.
+example with `python3 tools/update-workspace.py` (or `--check` to verify without writing). Keep every asset local and declared.
 Sovra verifies the files before installation and again before displaying them.
 See the [workspace contract](https://github.com/Sovra-AI/SovraHarness/blob/main/docs/plugin-workspaces.md)
 for limits and the bounded API. A plugin update asks for review and closes older
@@ -164,8 +172,23 @@ Sovra's own "Add from GitHub" rules on your repository and fails if anything
 would be left out, so a green check means Sovra adds every skill.
 It also runs the template's actual UI in a browser to check drafts, focus and
 panel continuity through phone-sized fold and rotation changes in both themes.
-Run that regression with `python3 tests/test_continuity.py` after installing
-Playwright 1.58.0 and Chrome.
+It also checks full-width layout, 320–2560 CSS px, 200% text and saved notes in
+Chrome and WebKit. Its screenshot gallery is available as a workflow artifact.
+To run it locally (Python 3.10 or newer):
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install playwright==1.58.0
+.venv/bin/python -m playwright install chrome webkit
+.venv/bin/python tests/test_continuity.py
+.venv/bin/python tests/test_continuity.py --browser webkit
+python3 tools/update-workspace.py --check
+```
+
+On Windows use `.venv\Scripts\python.exe` and `.venv\Scripts\pip.exe` instead.
+Use `--screenshots /path/to/gallery` for a local gallery. Native presentation and
+software keyboards still need the desktop and phone Development MCP checks described
+in the guide; automated browser checks cannot guarantee arbitrary future edits on every device.
 
 To run the same check on your computer, with [Rust](https://rustup.rs) installed:
 

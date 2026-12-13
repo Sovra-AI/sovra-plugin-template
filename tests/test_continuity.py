@@ -1,5 +1,6 @@
 """Exercise the template's actual UI with a bounded in-memory host."""
 import asyncio
+import argparse
 import copy
 import json
 from pathlib import Path
@@ -7,6 +8,10 @@ from playwright.async_api import async_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'http://sovra-template.test/'
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--browser', choices=('chromium', 'webkit'), default='chromium')
+parser.add_argument('--screenshots', type=Path, help='Optional directory for the responsive gallery')
+args = parser.parse_args()
 
 
 async def journey(browser, dark):
@@ -38,6 +43,8 @@ async def journey(browser, dark):
     page.on('pageerror', lambda error: errors.append(str(error)))
     try:
         await page.goto(ORIGIN + 'index.html')
+        background = await page.evaluate('getComputedStyle(document.documentElement).backgroundColor')
+        assert (background != 'rgb(255, 255, 255)') == dark, background
         notes = page.get_by_label('My notes', exact=True)
         await expect(notes).to_be_enabled()
         await notes.fill('Keep this draft while I close and open the phone')
@@ -68,6 +75,35 @@ async def journey(browser, dark):
         await expect(page.locator('#chart')).to_be_visible()
         await expect(page.locator('#candle-detail')).to_have_text(inspected)
         await expect(page.get_by_role('button', name='Chart', exact=True)).to_have_attribute('aria-pressed', 'true')
+        # Exercise content reflow rather than merely loading device-sized screenshots.
+        # 320 CSS px also covers the reflow width of a 1280 px viewport at 400% zoom.
+        for font_size in (16, 32):
+            await page.evaluate('(size) => document.documentElement.style.fontSize = size + "px"', font_size)
+            for width, height in [(320, 568), (360, 320), (466, 678), (669, 951), (951, 669), (1024, 768), (2560, 1080)]:
+                await page.set_viewport_size({'width': width, 'height': height})
+                for panel in ('Chart', 'Watchlist & notes', 'Practice'):
+                    tab = page.get_by_role('button', name=panel, exact=True)
+                    if await tab.is_visible():
+                        await tab.click()
+                    geometry = await page.evaluate('''() => {
+                        const root = document.documentElement;
+                        const main = document.querySelector('main').getBoundingClientRect();
+                        return {width: root.clientWidth, content: root.scrollWidth, left: main.left, right: main.right};
+                    }''')
+                    assert geometry['content'] <= geometry['width'] + 1, (font_size, width, panel, geometry)
+                    assert abs(geometry['left']) <= 1 and abs(geometry['right'] - geometry['width']) <= 1, geometry
+                    if args.screenshots and width in (320, 951, 2560):
+                        args.screenshots.mkdir(parents=True, exist_ok=True)
+                        name = f'{args.browser}-{dark}-{font_size}-{width}-{panel.split()[0]}.png'
+                        await page.screenshot(path=str(args.screenshots / name), full_page=True)
+                tab = page.get_by_role('button', name='Watchlist & notes', exact=True)
+                if await tab.is_visible():
+                    await tab.click()
+                await notes.fill('A long draft ' + 'unbroken-word-' * 80)
+                await expect(notes).to_be_focused()
+                await page.get_by_role('button', name='Save now', exact=True).click()
+                await expect(page.locator('#status')).to_have_text('Saved on this computer.')
+                assert value['notes'].startswith('A long draft ')
         assert not errors, errors
     finally:
         await context.close()
@@ -75,11 +111,11 @@ async def journey(browser, dark):
 
 async def main():
     async with async_playwright() as p:
-        browser = await p.chromium.launch(channel='chrome', headless=True)
+        browser = await (p.chromium.launch(channel='chrome', headless=True) if args.browser == 'chromium' else p.webkit.launch(headless=True))
         try:
             for dark in (False, True):
                 await journey(browser, dark)
-            print('PASS: template drafts, selection, editing visibility and active panel survive fold/rotation in both themes')
+            print(f'PASS ({args.browser}): fold/rotation continuity, full-width reflow, 320–2560 CSS px, doubled text, both themes and saved drafts')
         finally:
             await browser.close()
 

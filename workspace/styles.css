@@ -1,4 +1,4 @@
-:root { font-family: system-ui, sans-serif; color: var(--sovra-foreground, CanvasText); background: var(--sovra-background, Canvas); }
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; color: var(--sovra-foreground, CanvasText); background: var(--sovra-background, Canvas); }
 * { box-sizing: border-box; }
 body { margin: 0; padding: 1rem; }
 main { max-width: 84rem; margin: auto; }
@@ -21,7 +21,9 @@ button.primary { background: var(--sovra-primary, Highlight); color: var(--sovra
 .layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(14rem, 1fr); gap: 1rem; margin-block: 1rem; }
 .chart { width: 100%; height: 22rem; display: block; overflow: visible; }
 .price { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
-label { display: grid; gap: .375rem; }
+label { display: grid; gap: .375rem; min-inline-size: 0; }
+button { overflow-wrap: anywhere; }
+input, select, textarea { min-inline-size: 0; max-inline-size: 100%; }
 textarea { width: 100%; min-height: 7rem; resize: vertical; }
 ul { padding: 0; list-style: none; }
 li { margin-block: .5rem; }
@@ -56,6 +58,8 @@ button, select, summary { min-height: 2.75rem; }
    Layout reference: TradingView's Supercharts guide, documented in plugin-workspaces.md. */
 .market-body { padding: 0; }
 .market-workspace { max-width: none; container-type: inline-size; }
+.market-workspace input:not([type=checkbox]), .market-workspace select, .market-workspace textarea { font-size: 1rem; min-block-size: 2.75rem; }
+.market-header > *, .market-toolbar > *, .practice-heading > * { min-inline-size: 0; overflow-wrap: anywhere; }
 .market-workspace [hidden] { display: none !important; }
 .market-workspace h1 { font-size: 1rem; }
 .market-workspace h2 { font-size: 1rem; margin: 0; }

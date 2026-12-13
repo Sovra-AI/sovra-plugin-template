@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- Add a responsive workspace authoring skill, editor entry points and sourced guidance
+  for desktop panes, phones, tablets, folding displays, keyboard space and accessibility.
+- Keep large-text controls within narrow screens, with readable input text and flexible labels.
+- Check full-width layout, reflow, both themes and saved drafts across 320–2560 CSS px
+  in Chrome and WebKit; publish a layout gallery and provide an asset-hash update tool.
+
 ## [1.1.1] - 2026-12-12
 
 - Keep the active panel, focused field, draft and selection through phone folding
