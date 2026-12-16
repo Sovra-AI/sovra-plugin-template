@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Buttons, boxes and drop-down lists have an outline you can see in both themes.
+
 ## [1.2.0] - 2026-12-13
 
 - Keep standalone editor previews readable in both themes using fallback text and action colours. Native hosts still supply the Sovra theme.
